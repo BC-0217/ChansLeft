@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chanleft"
+version = "0.1.0"
+description = "Your left hand for local file verification over MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.30.0"]
+license = {file = "LICENSE"}
+
+[project.scripts]
+chanleft = "chanleft:main"
+
+[tool.setuptools]
+py-modules = ["chanleft"]
