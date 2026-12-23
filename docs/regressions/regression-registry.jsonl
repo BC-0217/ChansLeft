@@ -1,0 +1,4 @@
+{"id":"CL-R1","layer":"CL01","problem":"SDK untyped dict produced no structured result","fix":"Use dict[str,Any] for every MCP callback","test":"Tests.test_stdio","revision":"v0.2.0","scope":"Windows preview"}
+{"id":"CL-R2","layer":"CL02","problem":"Qualified operation name fell through to other verb handlers","fix":"Only BASE retains the namespace; dispatch local verbs to registered handlers","test":"Suite.test_operations","revision":"v0.2.0","scope":"Windows preview"}
+{"id":"CL-R3","layer":"CL03","problem":"Manifest task lost the root binding after extraction","fix":"Read scan.root directly","test":"Tests.test_stdio","revision":"v0.2.0","scope":"Windows preview"}
+{"id":"CL-R4","layer":"CL09","problem":"Windows bootloader reported closed stdout after SDK exit","fix":"Duplicate and restore standard handles","test":"Wire.test_gateway","revision":"v0.2.0","scope":"Windows preview"}
