@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 if __name__ == "__main__":
     assert sys.prefix != sys.base_prefix and sys.platform == "win32"
     root = Path("dist")
-    dest = root / "ChanLeft-0.2.0-win-x64.zip"
+    dest = root / "ChanLeft-0.2.1-win-x64.zip"
     with ZipFile(dest, "w", ZIP_DEFLATED) as z:
         z.write(root / "ChanLeft-win-x64.exe", "ChanLeft.exe")
         z.write("README.md")

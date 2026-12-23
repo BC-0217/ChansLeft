@@ -240,6 +240,33 @@ class Suite(unittest.TestCase):
         (self.r / "bad.json").write_text('{"a":1,"a":2}')
         self.assertFalse(self.e.execute("data.count", {"path": "bad.json"})["complete"])
 
+    def test_large_zip(self):
+        path = self.r / "bundle.zip"
+        block = b"x" * (1024**2)
+        for mb in (23, 33):
+            digest = hashlib.sha256()
+            with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+                with z.open("app.exe", "w") as stream:
+                    for _ in range(mb):
+                        stream.write(block)
+                        digest.update(block)
+            if mb == 23:
+                self.assertTrue(self.ok("archive.verify", path=path.name)["crc_ok"])
+                self.assertEqual(
+                    self.ok("archive.hashes", path=path.name)["app.exe"],
+                    digest.hexdigest(),
+                )
+                self.assertFalse(
+                    self.e.execute(
+                        "archive.extract", dict(path=path.name, member="app.exe")
+                    )["complete"]
+                )
+            else:
+                self.assertEqual(
+                    self.e.execute("archive.verify", dict(path=path.name))["errors"],
+                    ["expanded_limit"],
+                )
+
     def test_formats(self):
         for ext, body in {
             "csv": "name\nchan\n",

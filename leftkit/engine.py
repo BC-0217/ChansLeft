@@ -271,7 +271,7 @@ class Engine:
         def capabilities() -> dict[str, Any]:
             """Enabled operations, optional permissions and limits."""
             return dict(
-                version="0.2.0",
+                version="0.2.1",
                 operations=self.names,
                 host_metrics=self.metrics,
                 builds=sorted(self.builds),

@@ -64,7 +64,7 @@ def zip_index(s, path):
             "unsupported_member",
         )
         expanded += item.file_size
-        check(expanded <= 64 * MIB and item.file_size <= 16 * MIB, "expanded_limit")
+        check(expanded <= 64 * MIB and item.file_size <= 32 * MIB, "expanded_limit")
         if not item.is_dir():
             files[name] = item
     return z, files
@@ -95,7 +95,16 @@ def zip_query(s, op, path: str, member: str = "", needle: str = ""):
             hashes = {}
             for n in files:
                 s.tick()
-                hashes[n] = hashlib.sha256(z.read(n)).hexdigest()
+                digest = hashlib.sha256()
+                size = 0
+                with z.open(n) as stream:
+                    while block := stream.read(MIB):
+                        s.tick()
+                        size += len(block)
+                        check(size <= files[n].file_size, "expanded_limit")
+                        digest.update(block)
+                check(size == files[n].file_size, "member_length")
+                hashes[n] = digest.hexdigest()
             return hashes if op == "hashes" else dict(crc_ok=True, files=len(files))
         rows = [
             dict(path=n, bytes=f.file_size, crc32=f"{f.CRC:08x}")

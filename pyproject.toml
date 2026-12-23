@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chanleft"
-version = "0.2.0"
+version = "0.2.1"
 description = "Your left hand for local file verification over MCP"
 readme = "README.md"
 requires-python = ">=3.11"

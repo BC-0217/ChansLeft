@@ -1,4 +1,4 @@
-# ChanLeft architecture · 0.2.0
+# ChanLeft architecture · 0.2.1
 
 | Stable ID | Owner / boundary | Flow | Invariant | Regression |
 |---|---|---|---|---|
@@ -7,7 +7,7 @@
 | CL03 | chanleft.Scan, leftkit.common.Session | path → lstat → stable read or SHA-256 | fail closed on access, links, mutation or limits | Tests.test_paths, test_unstable, test_hardlink, test_limits |
 | CL04 | leftkit.files | CL03 → file/disk reports; optional metadata digest DB | no deletion; never reuse cache to verify | Suite.test_operations |
 | CL05 | leftkit.data | CL03 → table/log parsing | flat tables, no YAML aliases or XML DTD; do not trust redaction | Suite.test_formats, test_denials |
-| CL06 | leftkit.media | CL03 → ZIP/Pillow → base64; explicit FFmpeg process | no archive filesystem extraction | Suite.test_operations, test_denials |
+| CL06 | leftkit.media | CL03 → ZIP/Pillow → base64; explicit FFmpeg process | streamed verification, no archive filesystem extraction | Suite.test_operations, test_large_zip, test_denials |
 | CL07 | leftkit.operations | CL03 → reports; policy → fixed argv or GET | no MCP-supplied command or address | Suite.test_denials, test_operations |
 | CL08 | Engine.job/batch/page | queued → running → stopped/finished → resume pending step | 16 jobs, no build.run via job/batch, process-local state | Suite.test_runtime, Wire.test_gateway |
 | CL09 | standalone.main | bootloader → duplicate stdio descriptors → CL01 → restore | SDK cleanup must not close bootloader stdout | Wire.test_gateway with CHANLEFT_EXE |

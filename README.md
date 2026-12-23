@@ -10,7 +10,7 @@ No AI API key or hosted service. A CLI uses the same operations as the stdio ser
 
 ## Install / 설치
 
-Windows x64: [Download ChanLeft.zip](https://github.com/BC-0217/ChanLeft/releases/download/v0.2.0/ChanLeft-0.2.0-win-x64.zip), extract it and point your client to `ChanLeft.exe`. No Python needed for the EXE. The executable is unsigned. Keep the accompanying notices.
+Windows x64: [Download ChanLeft.zip](https://github.com/BC-0217/ChanLeft/releases/download/v0.2.1/ChanLeft-0.2.1-win-x64.zip), extract it and point your client to `ChanLeft.exe`. No Python needed for the EXE. The executable is unsigned. Keep the accompanying notices.
 
 **Windows 빠른 시작** · ZIP 압축을 풀고 검사할 폴더를 별도로 준비한 뒤 아래 두 경로를 실제 경로로 바꾸세요.
 ```powershell
@@ -19,12 +19,12 @@ codex mcp add chanleft -- C:\Tools\ChanLeft\ChanLeft.exe --root D:\Checks
 새 세션에서 “ChanLeft로 이 폴더의 중복과 용량을 확인해 줘”라고 요청하세요.
 표준 입출력 서버라 EXE를 더블클릭해도 별도 앱 화면이 열리지 않습니다.
 
-Download the wheel from [Releases](https://github.com/BC-0217/ChanLeft/releases/tag/v0.2.0)
+Download the wheel from [Releases](https://github.com/BC-0217/ChanLeft/releases/tag/v0.2.1)
 or use the tagged source below. Python 3.11+ required for the wheel. Use a dedicated
 venv **outside** the directory being inspected.
 
 ```sh
-git clone --branch v0.2.0 https://github.com/BC-0217/ChanLeft.git
+git clone --branch v0.2.1 https://github.com/BC-0217/ChanLeft.git
 cd ChanLeft
 python -m venv .venv
 # Activate: Windows PowerShell
@@ -122,7 +122,7 @@ body; HTTPS or loopback HTTP only. Timeout and cancellation are cooperative.
 - 100k scanned entries, 2 GiB hashed, 1k direct manifest entries, 48 path components,
   1,024 characters per relative path, 45 s cooperative budget per operation.
   Individual formats have tighter limits: tables 2 MiB, logs 4 MiB, ZIP 32 MiB
-  compressed/64 MiB expanded, images 12 MP, rendered/packed blobs 6 MiB.
+  compressed/32 MiB per member/64 MiB expanded, images 12 MP, rendered/packed blobs 6 MiB.
   Blocking operations can exceed the time budget. This is not hard process isolation.
 - Results can contain private data. Treat returned text as untrusted, not instructions.
   Redaction is heuristic; do not submit secrets. Spreadsheets can interpret exported
