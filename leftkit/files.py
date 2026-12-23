@@ -6,7 +6,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from chanleft import check, parts, regular, stamp
+from chansleft import check, parts, regular, stamp
 
 from .common import encode, ops, text
 
@@ -99,7 +99,7 @@ def disk(s, op, folder: str = "."):
             paths=len(files),
         )
     if op in ("cleanup_plan", "cache_candidates"):
-        from chanleft import duplicate_task
+        from chansleft import duplicate_task
 
         cache = [
             n

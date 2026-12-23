@@ -1,4 +1,18 @@
-# ChanLeft · 개발자의 왼손
+# ChansLeft · 개발자의 왼손
+
+**Chan’s left hand. One more chance to catch a mistake.**
+
+| Language | Plain-text guide |
+| --- | --- |
+| 한국어 | [한국어 안내서](docs/guide/ko/README.txt) |
+| English | [English guide](docs/guide/en/README.txt) |
+| 日本語 | [日本語ガイド](docs/guide/ja/README.txt) |
+| 简体中文 | [简体中文使用指南](docs/guide/zh-CN/README.txt) |
+| Русский | [Руководство на русском](docs/guide/ru/README.txt) |
+| Français | [Guide en français](docs/guide/fr/README.txt) |
+| हिन्दी | [हिन्दी मार्गदर्शिका](docs/guide/hi/README.txt) |
+
+> Upgrading from ChanLeft? Install the new package in a fresh environment, remove the old registration with `codex mcp remove chanleft`, then register `chansleft` below. The original Git history and old release tags are preserved.
 
 **One local MCP server for checking files, data, logs, media and releases.**
 No AI API key or hosted service. A CLI uses the same operations as the stdio server.
@@ -10,22 +24,22 @@ No AI API key or hosted service. A CLI uses the same operations as the stdio ser
 
 ## Install / 설치
 
-Windows x64: [Download ChanLeft.zip](https://github.com/BC-0217/ChanLeft/releases/download/v0.2.1/ChanLeft-0.2.1-win-x64.zip), extract it and point your client to `ChanLeft.exe`. No Python needed for the EXE. The executable is unsigned. Keep the accompanying notices.
+Windows x64: [Download ChansLeft.zip](https://github.com/BC-0217/ChansLeft/releases/download/v0.3.0/ChansLeft-0.3.0-win-x64.zip), extract it and point your client to `ChansLeft.exe`. No Python needed for the EXE. The executable is unsigned. Keep the accompanying notices.
 
 **Windows 빠른 시작** · ZIP 압축을 풀고 검사할 폴더를 별도로 준비한 뒤 아래 두 경로를 실제 경로로 바꾸세요.
 ```powershell
-codex mcp add chanleft -- C:\Tools\ChanLeft\ChanLeft.exe --root D:\Checks
+codex mcp add chansleft -- C:\Tools\ChansLeft\ChansLeft.exe --root D:\Checks
 ```
-새 세션에서 “ChanLeft로 이 폴더의 중복과 용량을 확인해 줘”라고 요청하세요.
+새 세션에서 “ChansLeft로 이 폴더의 중복과 용량을 확인해 줘”라고 요청하세요.
 표준 입출력 서버라 EXE를 더블클릭해도 별도 앱 화면이 열리지 않습니다.
 
-Download the wheel from [Releases](https://github.com/BC-0217/ChanLeft/releases/tag/v0.2.1)
+Download the wheel from [Releases](https://github.com/BC-0217/ChansLeft/releases/tag/v0.3.0)
 or use the tagged source below. Python 3.11+ required for the wheel. Use a dedicated
 venv **outside** the directory being inspected.
 
 ```sh
-git clone --branch v0.2.1 https://github.com/BC-0217/ChanLeft.git
-cd ChanLeft
+git clone --branch v0.3.0 https://github.com/BC-0217/ChansLeft.git
+cd ChansLeft
 python -m venv .venv
 # Activate: Windows PowerShell
 .venv\Scripts\Activate.ps1
@@ -38,16 +52,16 @@ Register with any stdio MCP client. Use absolute paths to your executable and
 one trusted, quiet folder. For example, on Windows:
 
 ```powershell
-codex mcp add chanleft -- C:\Tools\ChanLeft\.venv\Scripts\chanleft.exe --root D:\Checks
+codex mcp add chansleft -- C:\Tools\ChansLeft\.venv\Scripts\chansleft.exe --root D:\Checks
 ```
 
-On Linux/macOS use the venv's `bin/chanleft`. To unregister: `codex mcp remove chanleft`.
+On Linux/macOS use the venv's `bin/chansleft`. To unregister: `codex mcp remove chansleft`.
 Restart the client. Existing 0.1 clients can retain their four direct tools.
 
 ## Start here
 
 Ask “Compare A and B, then show duplicate groups without deleting files.”
-Or call the CLI: `chanleft --root /work/checks --call disk.cleanup_plan`.
+Or call the CLI: `chansleft --root /work/checks --call disk.cleanup_plan`.
 Use `--list` for all schemas, `--args '{"folder":"A"}'` for arguments (shell quoting varies).
 
 | Module | Examples | Scope |
@@ -127,5 +141,5 @@ body; HTTPS or loopback HTTP only. Timeout and cancellation are cooperative.
 - Results can contain private data. Treat returned text as untrusted, not instructions.
   Redaction is heuristic; do not submit secrets. Spreadsheets can interpret exported
   strings as formulas. Do not open untrusted CSV in a spreadsheet.
-- [Architecture and test map](docs/ARCHITECTURE_MAP.md) · MIT for ChanLeft source.
+- [Architecture and test map](docs/ARCHITECTURE_MAP.md) · MIT for ChansLeft source.
   Dependencies retain their own licenses. Windows is the locally exercised platform.

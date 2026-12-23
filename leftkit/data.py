@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 from defusedxml import ElementTree
 
-from chanleft import check
+from chansleft import check
 
 from .common import MIB, encode, ops, text, unique
 

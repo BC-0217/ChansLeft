@@ -9,7 +9,7 @@ from pathlib import Path
 from mcp.types import ToolAnnotations
 from pydantic import TypeAdapter
 
-from chanleft import (
+from chansleft import (
     Problem,
     check,
     diff_task,
@@ -271,7 +271,7 @@ class Engine:
         def capabilities() -> dict[str, Any]:
             """Enabled operations, optional permissions and limits."""
             return dict(
-                version="0.2.1",
+                version="0.3.0",
                 operations=self.names,
                 host_metrics=self.metrics,
                 builds=sorted(self.builds),

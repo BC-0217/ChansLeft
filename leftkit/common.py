@@ -1,7 +1,7 @@
 import json
 import os
 
-from chanleft import Scan, check, regular, stamp
+from chansleft import Scan, check, regular, stamp
 
 OPS = {}
 MIB = 1024**2

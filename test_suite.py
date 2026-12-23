@@ -58,7 +58,7 @@ class Suite(unittest.TestCase):
         self.addCleanup(self.e.state.close)
         self.addCleanup(self.e.db.close)
         self.addCleanup(self.e.pool.shutdown)
-        self.video = os.environ.get("CHANLEFT_TEST_FFMPEG") or shutil.which("ffmpeg")
+        self.video = os.environ.get("CHANSLEFT_TEST_FFMPEG") or shutil.which("ffmpeg")
 
     def ok(self, key, **kwargs):
         r = self.e.execute(key, kwargs, 64000)

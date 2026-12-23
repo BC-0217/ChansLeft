@@ -9,7 +9,7 @@ from unittest.mock import patch
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-import chanleft as c
+import chansleft as c
 
 
 class Tests(unittest.TestCase):
@@ -77,7 +77,7 @@ class Tests(unittest.TestCase):
     async def check_tools(self):
         params = StdioServerParameters(
             command=sys.executable,
-            args=["-I", "-m", "chanleft", "--root", str(self.root)],
+            args=["-I", "-m", "chansleft", "--root", str(self.root)],
         )
         async with stdio_client(params) as streams, ClientSession(*streams) as client:
             await client.initialize()

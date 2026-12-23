@@ -1,1 +1,1 @@
-"""ChanLeft operation registry."""
+"""ChansLeft operation registry."""

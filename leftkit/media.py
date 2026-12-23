@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
 
-from chanleft import check, parts
+from chansleft import check, parts
 
 from .common import MIB, ops, text
 

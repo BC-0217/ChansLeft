@@ -1,4 +1,4 @@
-"""Exercise the installed wheel, or set CHANLEFT_EXE for a standalone build."""
+"""Exercise the installed wheel, or set CHANSLEFT_EXE for a standalone build."""
 
 import asyncio
 import json
@@ -18,8 +18,8 @@ class Wire(unittest.IsolatedAsyncioTestCase):
             root = Path(d).resolve()
             (root / "sample.json").write_text('[{"n":4},{"n":8}]')
             (root / "large.log").write_text("WARN hello\n" * 100)
-            exe = os.getenv("CHANLEFT_EXE")
-            args = [] if exe else ["-I", "-m", "chanleft"]
+            exe = os.getenv("CHANSLEFT_EXE")
+            args = [] if exe else ["-I", "-m", "chansleft"]
             spec = StdioServerParameters(
                 command=exe or sys.executable, args=args + ["--root", str(root)]
             )

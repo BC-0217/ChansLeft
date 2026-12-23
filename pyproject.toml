@@ -3,8 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "chanleft"
-version = "0.2.1"
+name = "chansleft"
+version = "0.3.0"
 description = "Your left hand for local file verification over MCP"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,8 +12,17 @@ dependencies = ["mcp==1.30.0", "Pillow>=12.2,<14", "PyYAML>=6.0.3,<7", "defusedx
 license = {file = "LICENSE"}
 
 [project.scripts]
-chanleft = "chanleft:main"
+chansleft = "chansleft:main"
 
 [tool.setuptools]
 packages = ["leftkit"]
-py-modules = ["chanleft"]
+py-modules = ["chansleft"]
+
+[tool.setuptools.data-files]
+"share/chansleft/guide/ko" = ["docs/guide/ko/README.txt"]
+"share/chansleft/guide/en" = ["docs/guide/en/README.txt"]
+"share/chansleft/guide/ja" = ["docs/guide/ja/README.txt"]
+"share/chansleft/guide/zh-CN" = ["docs/guide/zh-CN/README.txt"]
+"share/chansleft/guide/ru" = ["docs/guide/ru/README.txt"]
+"share/chansleft/guide/fr" = ["docs/guide/fr/README.txt"]
+"share/chansleft/guide/hi" = ["docs/guide/hi/README.txt"]

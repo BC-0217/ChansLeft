@@ -2,7 +2,7 @@
 import os
 import sys
 
-from chanleft import main
+from chansleft import main
 
 if __name__ == "__main__":
     original = sys.stdin, sys.stdout

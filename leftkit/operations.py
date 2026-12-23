@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from chanleft import check, regular
+from chansleft import check, regular
 
 from .common import MIB, ops, text, unique
 

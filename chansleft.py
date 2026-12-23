@@ -1,4 +1,4 @@
-"""ChanLeft: scoped, read-only file inspection over MCP stdio."""
+"""ChansLeft: scoped, read-only file inspection over MCP stdio."""
 
 import argparse
 import hashlib
@@ -222,7 +222,7 @@ def manifest_task(scan, expected):
 
 
 def server(root, engine=None):
-    app = FastMCP("ChanLeft", log_level="WARNING")
+    app = FastMCP("ChansLeft", log_level="WARNING")
     hints = ToolAnnotations(
         readOnlyHint=True,
         destructiveHint=False,

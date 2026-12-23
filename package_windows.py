@@ -8,14 +8,16 @@ from zipfile import ZIP_DEFLATED, ZipFile
 if __name__ == "__main__":
     assert sys.prefix != sys.base_prefix and sys.platform == "win32"
     root = Path("dist")
-    dest = root / "ChanLeft-0.2.1-win-x64.zip"
+    dest = root / "ChansLeft-0.3.0-win-x64.zip"
     with ZipFile(dest, "w", ZIP_DEFLATED) as z:
-        z.write(root / "ChanLeft-win-x64.exe", "ChanLeft.exe")
+        z.write(root / "ChansLeft-win-x64.exe", "ChansLeft.exe")
         z.write("README.md")
         z.write("LICENSE")
+        for guide in sorted(Path("docs/guide").glob("*/README.txt")):
+            z.write(guide)
         z.write(Path(sys.base_prefix) / "LICENSE.txt", "notices/Python.txt")
         for d in importlib.metadata.distributions():
-            if d.name.lower() in {"chanleft", "imageio-ffmpeg", "pip", "ruff"}:
+            if d.name.lower() in {"chansleft", "imageio-ffmpeg", "pip", "ruff"}:
                 continue
             for f in d.files or []:
                 if not any(
